@@ -2,7 +2,7 @@
 
 Give a simulated rover a text command, follow its camera, and inspect what it actually delivers. Rover Lab combines Webots physics, camera-guided navigation, a local operator dashboard, action replay, and native rover-POV recording.
 
-![Rover Lab dashboard with the rover camera, recent actions, and a completed local delivery](docs/screenshots/rover-dashboard-result.jpg)
+
 
 *A real local-command run: camera view, recent actions, and delivery result on the same dashboard, with zero model API calls. See [screenshot details and verification](docs/LOCAL_VERIFICATION.md).*
 
