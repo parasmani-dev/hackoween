@@ -85,7 +85,10 @@ try {
         if ($scenario -eq 2) { $environment.ROVER_DEMO_LAYOUT = $layoutPath }
         $world = Join-Path $PSScriptRoot "worlds/scenario-$scenario.wbt"
         Start-ServiceProcess "Webots scenario $scenario" $webots @('--batch', '--minimize', '--mode=realtime', "--port=$instancePort", ('"{0}"' -f $world)) $environment
-        $engineCode = "from engine.server import create_server; from simulation.adapter import WebotsAdapter; create_server(WebotsAdapter(port=$bridgePort, enable_depth=True), port=$enginePort).serve_forever()"
+        # Scenario 2 deliberately exercises physical contact with scripted routes.
+        # Keep its optional depth unavailable so the range guard cannot skip that probe.
+        $enableDepth = if ($scenario -eq 1) { 'True' } else { 'False' }
+        $engineCode = "from engine.server import create_server; from simulation.adapter import WebotsAdapter; create_server(WebotsAdapter(port=$bridgePort, enable_depth=$enableDepth), port=$enginePort).serve_forever()"
         Start-ServiceProcess "Engine scenario $scenario" $python ('-u -c "{0}"' -f $engineCode) @{}
         Wait-Ready "http://127.0.0.1:$enginePort/state"
         if ($scenario -eq 1) {

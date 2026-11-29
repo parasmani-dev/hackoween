@@ -93,7 +93,10 @@ evidence of autonomous Haiku decisions.
 The new scenes include one physical forward range ray, 0.27 m ahead of the rover
 center at 0.17 m height. The launcher opts into `/depth`; older simulator adapters
 keep depth unavailable. The engine serializes range reads with motion and returns
-only a finite metre distance (0–10) or null, never object metadata.
+only a finite metre distance (0–10) or null, never object metadata. The launcher
+enables depth for Scenario 1. Scenario 2 keeps optional depth unavailable so its
+scripted collision rehearsal can exercise real contact, backoff and recovery
+instead of having the deliberate probe skipped by the agent's range guard.
 
 Before dispatch, the agent rejects positive moves exceeding the latest measured
 range minus the configured positive clearance (0.03 m for calibrated camera tasks,
